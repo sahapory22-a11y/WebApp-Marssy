@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar Marssy Digital — Portal Aplikasi & Administrasi Pembelajaran</title>
+  <meta name="theme-color" content="#FDFBF9" />
+  <meta name="description" content="Portal terpadu untuk mengakses aplikasi pembelajaran interaktif dan dokumen administrasi pendidikan modern." />
+
+  <!-- PWA Manifest via Data URI (Single-File PWA) -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Portal%20Belajar%20Marssy%20Digital%22%2C%22short_name%22%3A%22Marssy%20Digital%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FDFBF9%22%2C%22theme_color%22%3A%22%23F7CE46%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2728%27%2520fill%3D%27%2523F7CE46%27%2F%253E%253Ccircle%2520cx%3D%2742%27%2520cy%3D%2742%27%2520r%3D%2718%27%2520fill%3D%27%25238B5CF6%27%2F%253E%253Ccircle%2520cx%3D%2760%27%2520cy%3D%2758%27%2520r%3D%2716%27%2520fill%3D%27%2523FB7185%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FDFBF9',
+            plum: '#2D1E2F',
+            mauve: '#6B5E6D',
+            muted: '#9C8FA0',
+            butter: '#F7CE46',
+            peach: '#FCE7E2',
+            lavender: '#EFE8FD',
+            cream: '#FEF4DA',
+            borderSoft: '#E6DCE8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Reset dasar agar tampil penuh & bersih saat disematkan di Blogger atau hosting mana pun */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FDFBF9;
+      color: #2D1E2F;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Full-page wrapper untuk menutup elemen bawaan template Blogger */
+    #luma-app-root {
+      position: relative;
+      z-index: 9990;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #FDFBF9;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Gradasi Mesh Pastel Hero & Footer */
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(252, 228, 214, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 86% 18%, rgba(218, 206, 250, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 72% 75%, rgba(214, 240, 230, 0.65) 0%, transparent 48%),
+        linear-gradient(180deg, #FDFBF9 0%, #FAF3EE 100%);
+    }
+
+    .footer-mesh {
+      background:
+        radial-gradient(circle at 15% 80%, rgba(252, 228, 214, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 88% 30%, rgba(234, 226, 250, 0.9) 0%, transparent 50%),
+        linear-gradient(180deg, #FDFBF9 0%, #F7EFF9 100%);
+    }
+
+    /* Bayangan & Glassmorphism Lembut */
+    .soft-card-shadow {
+      box-shadow: 0 12px 32px -12px rgba(45, 30, 47, 0.08), 0 2px 8px -2px rgba(45, 30, 47, 0.04);
+    }
+
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .btn-pill-primary {
+      background-color: #F7CE46;
+      color: #2D1E2F;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px -6px rgba(234, 179, 8, 0.45);
+    }
+    .btn-pill-primary:hover {
+      background-color: #F2C024;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(234, 179, 8, 0.55);
+    }
+    .btn-pill-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Animasi mengambang halus untuk elemen ilustrasi hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDFBF9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCD1DF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5B5C9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <div id="luma-app-root" class="min-h-screen flex flex-col">
+    <!-- Konten di-render dinamis oleh modul JavaScript -->
+  </div>
+
+  <!-- Container Toast Notification -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[10050] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Container Modal Global -->
+  <div id="modal-container" class="fixed inset-0 z-[10040] hidden items-center justify-center p-4 bg-[#2D1E2F]/35 backdrop-blur-sm"></div>
+
+  <script type="module">
+    // =========================================================================
+    // KONFIGURASI APLIKASI (SAKLAR DUAL-MODE & FIREBASE)
+    // =========================================================================
+    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+
+    // PASTE FIREBASE CONFIG ANDA DI SINI
+    const firebaseConfig = {
+  apiKey: "AIzaSyCygG2Be1-dRUAYFooJyTVnWacVctfjLds",
+  authDomain: "webapp-marssy.firebaseapp.com",
+  projectId: "webapp-marssy",
+  storageBucket: "webapp-marssy.firebasestorage.app",
+  messagingSenderId: "692403820927",
+  appId: "1:692403820927:web:e91c8c4d07eaa6b939224a"
+    };
+
+    // =========================================================================
+    // IMPOR FIREBASE MODULES
+    // =========================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      getDocs,
+      onSnapshot,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // PWA SERVICE WORKER DINAMIS (1-FILE BLOB)
+    // =========================================================================
+    function registerDynamicServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      try {
+        const swCode = `
+          const CACHE_NAME = 'lumaedu-cache-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            event.respondWith(fetch(event.request).catch(() => new Response('Offline mode active')));
+          });
+        `;
+        const blob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).catch(() => {
+          // Abaikan secara tenang jika environment iframe membatasi Blob SW
+        });
+      } catch (err) {
+        // Fallback aman
+      }
+    }
+
+    // =========================================================================
+    // KONFIGURASI DEFAULT STRUKTUR & DATA DUMMY (KETAT HANYA SAAT IS_PREVIEW)
+    // =========================================================================
+    const BASE_PORTAL_SETTINGS = {
+      brandName: "Portal Belajar Marssy Digital",
+      heroTitle: "Pembelajaran & Administrasi Lebih Hidup.",
+      heroSubtitle: "Portal terpadu untuk mengakses aplikasi belajar interaktif dan dokumen administrasi pendidikan secara rapi, cepat, dan terstruktur.",
+      footerTitle: "Mari kelola pembelajaran lebih terstruktur.",
+      contactEmail: "admin@lumaedu.sch.id"
+    };
+
+    // State Utama Aplikasi (In-Memory murni, ZERO localStorage)
+    const state = {
+      viewMode: "landing", // 'landing' | 'dashboard'
+      dashboardTab: "overview", // 'overview' | 'apps' | 'admins' | 'users' | 'settings'
+      mobileLandingMenuOpen: false,
+
+      // Auth & Sesi
+      currentUser: null, // { role: 'admin' | 'user', id, name, identifier }
+      isAuthReady: IS_PREVIEW ? true : false,
+      isLoadingData: IS_PREVIEW ? false : true,
+
+      // Data Koleksi
+      portalSettings: { ...BASE_PORTAL_SETTINGS },
+      apps: [],
+      administrations: [],
+      users: [],
+
+      // Filter & Pencarian Landing / Dashboard
+      appSearch: "",
+      appCategoryFilter: "Semua",
+      adminSearch: "",
+      adminTypeFilter: "Semua",
+      userSearch: "",
+
+      // Unsubscribers Firestore
+      unsubscribers: []
+    };
+
+    // Injeksi data dummy HANYA ketika IS_PREVIEW === true (maksimal 2 item per koleksi)
+    if (IS_PREVIEW) {
+      state.apps = [
+        {
+          id: "demo-app-1",
+          title: "Kuis Pintar Literasi",
+          description: "Aplikasi kuis interaktif berjenjang untuk melatih pemahaman bacaan siswa secara menyenangkan.",
+          category: "Kuis & Game",
+          appUrl: "https://quizizz.com",
+          themeColor: "mint",
+          accessType: "public",
+          createdAt: Date.now() - 100000
+        },
+        {
+          id: "demo-app-2",
+          title: "Lab Virtual Sains Terpadu",
+          description: "Simulasi eksperimen fisika dan kimia berbasis web untuk praktikum kelas VIII dan IX.",
+          category: "Simulasi",
+          appUrl: "https://phet.colorado.edu",
+          themeColor: "periwinkle",
+          accessType: "member",
+          createdAt: Date.now() - 50000
+        }
+      ];
+
+      state.administrations = [
+        {
+          id: "demo-adm-1",
+          title: "Modul Ajar Kurikulum Merdeka — Informatika",
+          docType: "Modul Ajar",
+          subject: "Informatika",
+          gradeLevel: "Fase D (Kelas 7)",
+          fileUrl: "https://kurikulum.kemdikbud.go.id",
+          description: "Perangkat ajar lengkap memuat tujuan pembelajaran, asesmen formatif, dan skenario proyek.",
+          accessType: "public",
+          updatedAt: Date.now() - 80000
+        },
+        {
+          id: "demo-adm-2",
+          title: "LKPD & Rubrik Proyek STEM Terintegrasi",
+          docType: "LKPD",
+          subject: "IPA Terpadu",
+          gradeLevel: "Fase D (Kelas 8)",
+          fileUrl: "https://guru.kemdikbud.go.id",
+          description: "Lembar kerja peserta didik beserta instrumen rubrik penilaian sikap dan keterampilan.",
+          accessType: "member",
+          updatedAt: Date.now() - 40000
+        }
+      ];
+
+      state.users = [
+        {
+          id: "demo-user-1",
+          username: "guru01",
+          password: "123456",
+          fullName: "Nadia Pratama, S.Pd",
+          roleLabel: "Guru Mapel",
+          isActive: true,
+          createdAt: Date.now() - 90000
+        },
+        {
+          id: "demo-user-2",
+          username: "siswa01",
+          password: "123456",
+          fullName: "Raka Mahendra",
+          roleLabel: "Siswa Kelas 8A",
+          isActive: true,
+          createdAt: Date.now() - 60000
+        }
+      ];
+    }
+
+    // =========================================================================
+    // INISIALISASI FIREBASE (MURNI SAAT IS_PREVIEW === false)
+    // =========================================================================
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+
+    function initFirebaseProduction() {
+      if (IS_PREVIEW) return;
+      try {
+        firebaseApp = initializeApp(firebaseConfig);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+
+        // Pantau status autentikasi Admin
+        onAuthStateChanged(auth, (firebaseUser) => {
+          if (firebaseUser) {
+            state.currentUser = {
+              role: "admin",
+              id: firebaseUser.uid,
+              name: firebaseUser.email.split("@")[0],
+              identifier: firebaseUser.email
+            };
+            attachAdminUsersListener();
+          } else {
+            // Jika sebelumnya login sebagai Admin dan logout, reset sesi
+            if (state.currentUser && state.currentUser.role === "admin") {
+              state.currentUser = null;
+              state.users = [];
+              if (state.viewMode === "dashboard") {
+                state.viewMode = "landing";
+              }
+            }
+          }
+          state.isAuthReady = true;
+          render();
+        });
+
+        // Dengarkan data publik secara real-time (portal_settings, apps, administrations)
+        attachPublicListeners();
+      } catch (error) {
+        console.error("Firebase init error:", error);
+        state.isAuthReady = true;
+        state.isLoadingData = false;
+        showToast("Gagal menghubungkan ke layanan Firebase. Periksa konfigurasi.", "error");
+        render();
+      }
+    }
+
+    function attachPublicListeners() {
+      if (IS_PREVIEW || !db) return;
+
+      // 1. Portal Settings
+      const settingsRef = doc(db, "portal_settings", "main_config");
+      const unsubSettings = onSnapshot(
+        settingsRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            state.portalSettings = { ...BASE_PORTAL_SETTINGS, ...docSnap.data() };
+          } else {
+            state.portalSettings = { ...BASE_PORTAL_SETTINGS };
+          }
+          render();
+        },
+        (err) => {
+          console.error("Settings listener error:", err);
+        }
+      );
+
+      // 2. Apps
+      const appsRef = collection(db, "apps");
+      const unsubApps = onSnapshot(
+        appsRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          // Sort di memory (terbaru di atas)
+          items.sort((a, b) => (getMillis(b.createdAt) - getMillis(a.createdAt)));
+          state.apps = items;
+          state.isLoadingData = false;
+          render();
+        },
+        (err) => {
+          console.error("Apps listener error:", err);
+          state.isLoadingData = false;
+          showToast("Gagal memuat daftar aplikasi dari server.", "error");
+          render();
+        }
+      );
+
+      // 3. Administrations
+      const adminsRef = collection(db, "administrations");
+      const unsubAdmins = onSnapshot(
+        adminsRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (getMillis(b.updatedAt) - getMillis(a.updatedAt)));
+          state.administrations = items;
+          render();
+        },
+        (err) => {
+          console.error("Administrations listener error:", err);
+          showToast("Gagal memuat daftar administrasi.", "error");
+        }
+      );
+
+      state.unsubscribers.push(unsubSettings, unsubApps, unsubAdmins);
+    }
+
+    let unsubUsers = null;
+    function attachAdminUsersListener() {
+      if (IS_PREVIEW || !db) return;
+      if (unsubUsers) {
+        unsubUsers();
+        unsubUsers = null;
+      }
+      const usersRef = collection(db, "users");
+      unsubUsers = onSnapshot(
+        usersRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (getMillis(b.createdAt) - getMillis(a.createdAt)));
+          state.users = items;
+          render();
+        },
+        (err) => {
+          console.error("Users listener error:", err);
+          showToast("Gagal memuat data pengguna.", "error");
+        }
+      );
+    }
+
+    function getMillis(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val;
+      if (typeof val.toMillis === "function") return val.toMillis();
+      return 0;
+    }
+
+    // =========================================================================
+    // UTILITAS UI (TOAST, MODAL, ESCAPE HTML, COPY CLIPBOARD)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const styles = {
+        success: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        error: "bg-rose-50 border-rose-200 text-rose-900",
+        warning: "bg-amber-50 border-amber-200 text-amber-900",
+        info: "bg-white border-[#E6DCE8] text-[#2D1E2F]"
+      };
+      const iconName = {
+        success: "check-circle-2",
+        error: "alert-circle",
+        warning: "alert-triangle",
+        info: "sparkles"
+      }[type] || "sparkles";
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto flex items-start gap-3 p-3.5 rounded-2xl border shadow-lg backdrop-blur-md transition-all duration-300 translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-5 h-5 shrink-0 mt-0.5"></i>
+        <p class="text-sm font-medium leading-snug flex-1">${escapeHtml(message)}</p>
+        <button type="button" class="opacity-60 hover:opacity-100 p-0.5" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+
+      toast.querySelector("button").addEventListener("click", () => toast.remove());
+      container.appendChild(toast);
+      if (window.lucide) window.lucide.createIcons();
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-[-6px]");
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function openModal(htmlContent, maxWidthClass = "max-w-lg") {
+      const modalContainer = document.getElementById("modal-container");
+      modalContainer.innerHTML = `
+        <div class="w-full ${maxWidthClass} bg-white/95 backdrop-blur-xl border border-[#E6DCE8] rounded-3xl soft-card-shadow overflow-hidden max-h-[90vh] flex flex-col animate-in">
+          ${htmlContent}
+        </div>
+      `;
+      modalContainer.classList.remove("hidden");
+      modalContainer.classList.add("flex");
+
+      // Tutup jika klik area backdrop
+      modalContainer.onclick = (e) => {
+        if (e.target === modalContainer) closeModal();
+      };
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modalContainer = document.getElementById("modal-container");
+      modalContainer.classList.add("hidden");
+      modalContainer.classList.remove("flex");
+      modalContainer.innerHTML = "";
+    }
+
+    function openConfirmModal({ title, message, confirmText = "Hapus", onConfirm }) {
+      openModal(`
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+            <i data-lucide="trash-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-[#2D1E2F] mb-2">${escapeHtml(title)}</h3>
+          <p class="text-sm text-[#6B5E6D] leading-relaxed mb-6">${escapeHtml(message)}</p>
+          <div class="flex items-center justify-end gap-3">
+            <button type="button" id="confirm-cancel-btn" class="px-5 py-2.5 rounded-full border border-[#E6DCE8] text-sm font-semibold text-[#6B5E6D] hover:bg-gray-50 transition">
+              Batal
+            </button>
+            <button type="button" id="confirm-ok-btn" class="px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold transition shadow-sm">
+              ${escapeHtml(confirmText)}
+            </button>
+          </div>
+        </div>
+      `, "max-w-md");
+
+      document.getElementById("confirm-cancel-btn").onclick = closeModal;
+      document.getElementById("confirm-ok-btn").onclick = async () => {
+        closeModal();
+        await onConfirm();
+      };
+    }
+
+    function copyTextSafe(text, successMsg = "Berhasil disalin ke papan klip.") {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast(successMsg, "success");
+        } else {
+          showToast("Tidak dapat menyalin teks secara otomatis.", "warning");
+        }
+      } catch (e) {
+        showToast("Gagal menyalin teks.", "error");
+      }
+    }
+
+    // =========================================================================
+    // ASET ILUSTRASI SVG (GAYA 3D PASTEL SEPERTI REFERENSI)
+    // =========================================================================
+    function getBrandLogoSvg() {
+      return `
+        <svg viewBox="0 0 40 40" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="petal1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A78BFA"/>
+              <stop offset="100%" stop-color="#7C3AED"/>
+            </linearGradient>
+            <linearGradient id="petal2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE047"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+            <linearGradient id="petal3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FBCFE8"/>
+              <stop offset="100%" stop-color="#F472B6"/>
+            </linearGradient>
+          </defs>
+          <path d="M19 6C13 6 10 11 10 15.5C10 19 14 21 19 20C20 15 22 9 19 6Z" fill="url(#petal1)" opacity="0.9"/>
+          <path d="M21 20C26 20 31 17 31 12.5C31 8 27 6 23 8C20 10 19 16 21 20Z" fill="url(#petal3)" opacity="0.9"/>
+          <path d="M18.5 20.5C13 21 9 25 11 30C13 34 19 34 21 29.5C22.5 26 21 21 18.5 20.5Z" fill="url(#petal3)" opacity="0.8"/>
+          <path d="M20.5 20C20 26 23 32 28 31.5C32 31 34 26 31 22.5C28 19 23 19.5 20.5 20Z" fill="url(#petal2)"/>
+        </svg>
+      `;
+    }
+
+    function getHeroIllustrationSvg() {
+      return `
+        <div class="relative w-full max-w-[540px] mx-auto select-none">
+          <!-- Floating Cloud & Yellow Orb -->
+          <div class="hidden sm:block absolute -top-4 left-12 animate-float-slow">
+            <svg width="78" height="48" viewBox="0 0 78 48" fill="none">
+              <defs>
+                <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="48">
+                  <stop offset="0%" stop-color="#DDD6FE"/>
+                  <stop offset="100%" stop-color="#B8A9F5"/>
+                </linearGradient>
+              </defs>
+              <path d="M20 42H58C66.8 42 74 34.8 74 26C74 17.8 67.8 11.1 59.8 10.2C56.7 4.1 50.3 0 43 0C32.5 0 24 8.5 24 19C24 19.5 24 20 24.1 20.5C15.1 21.5 8 29.1 8 38.4C8 40.4 13.4 42 20 42Z" fill="url(#cloudGrad)"/>
+            </svg>
+          </div>
+          <div class="hidden sm:block absolute top-0 right-16 w-8 h-8 rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] shadow-md animate-float-slow" style="animation-delay:1.2s"></div>
+
+          <svg viewBox="0 0 560 400" class="w-full h-auto drop-shadow-[0_22px_38px_rgba(45,30,47,0.12)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="deskOval" x1="0" y1="280" x2="560" y2="390" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE2E4"/>
+                <stop offset="50%" stop-color="#EDE9FE"/>
+                <stop offset="100%" stop-color="#D1FAE5"/>
+              </linearGradient>
+              <linearGradient id="laptopFrame" x1="120" y1="55" x2="430" y2="275" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E9E4F5"/>
+                <stop offset="100%" stop-color="#C9C0E3"/>
+              </linearGradient>
+              <linearGradient id="screenSky" x1="150" y1="80" x2="410" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF7ED"/>
+                <stop offset="50%" stop-color="#F5F3FF"/>
+                <stop offset="100%" stop-color="#ECFEFF"/>
+              </linearGradient>
+              <linearGradient id="chartMountain" x1="200" y1="140" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C4B5FD"/>
+                <stop offset="100%" stop-color="#FDBA74"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Meja Pastel Oval -->
+            <ellipse cx="280" cy="316" rx="235" ry="52" fill="url(#deskOval)" opacity="0.85"/>
+
+            <!-- Pot Tanaman Kiri -->
+            <g transform="translate(55, 130)">
+              <path d="M35 80 C15 65, 8 42, 22 25 C36 22, 48 45, 42 80Z" fill="#6EE7B7"/>
+              <path d="M44 78 C44 45, 58 18, 76 15 C84 32, 74 62, 52 78Z" fill="#34D399"/>
+              <path d="M40 78 C32 50, 35 12, 48 2 C58 14, 58 50, 48 78Z" fill="#10B981"/>
+              <rect x="20" y="75" width="54" height="44" rx="18" fill="#FDE6D8"/>
+              <ellipse cx="47" cy="77" rx="25" ry="6" fill="#E9C7B4"/>
+            </g>
+
+            <!-- Laptop Utama -->
+            <g>
+              <!-- Layar Luar -->
+              <rect x="130" y="54" width="300" height="205" rx="18" fill="url(#laptopFrame)" stroke="#FFFFFF" stroke-width="3"/>
+              <!-- Layar Dalam -->
+              <rect x="142" y="66" width="276" height="180" rx="12" fill="#FFFFFF"/>
+              <!-- Sidebar mini di layar -->
+              <rect x="142" y="66" width="46" height="180" rx="10" fill="#F8F5FC"/>
+              <circle cx="165" cy="90" r="8" fill="#F7CE46"/>
+              <rect x="155" y="112" width="20" height="12" rx="4" fill="#DDD6FE"/>
+              <rect x="155" y="134" width="20" height="12" rx="4" fill="#E9E4F5"/>
+              <rect x="155" y="156" width="20" height="12" rx="4" fill="#E9E4F5"/>
+              <rect x="155" y="178" width="20" height="12" rx="4" fill="#E9E4F5"/>
+
+              <!-- Header App di Layar -->
+              <rect x="202" y="82" width="120" height="12" rx="6" fill="#2D1E2F" opacity="0.85"/>
+              <rect x="202" y="100" width="76" height="6" rx="3" fill="#9C8FA0" opacity="0.5"/>
+
+              <!-- Kartu Besar Banner di Layar -->
+              <rect x="202" y="118" width="132" height="72" rx="12" fill="url(#screenSky)"/>
+              <path d="M202 174 C228 152, 250 156, 272 166 C295 144, 314 148, 334 164 L334 190 L202 190 Z" fill="url(#chartMountain)"/>
+              <circle cx="308" cy="138" r="10" fill="#FDE047"/>
+
+              <!-- Kartu Grafik Kanan di Layar -->
+              <rect x="344" y="118" width="60" height="72" rx="12" fill="#F5F3FF"/>
+              <rect x="354" y="158" width="8" height="22" rx="3" fill="#C4B5FD"/>
+              <rect x="366" y="144" width="8" height="36" rx="3" fill="#A78BFA"/>
+              <rect x="378" y="132" width="8" height="48" rx="3" fill="#8B5CF6"/>
+              <rect x="390" y="150" width="8" height="30" rx="3" fill="#DDD6FE"/>
+
+              <!-- Kartu Bawah di Layar -->
+              <rect x="202" y="200" width="62" height="34" rx="9" fill="#D1FAE5"/>
+              <rect x="272" y="200" width="62" height="34" rx="9" fill="#FCE7E2"/>
+              <rect x="344" y="200" width="60" height="34" rx="9" fill="#FEF4DA"/>
+
+              <!-- Base Keyboard Laptop -->
+              <path d="M98 262 L462 262 L482 284 C484 290, 476 294, 468 294 L92 294 C84 294, 76 290, 78 284 Z" fill="#D8D2E8"/>
+              <path d="M126 268 L434 268 L442 280 L118 280 Z" fill="#B5ABC9" opacity="0.55"/>
+              <rect x="242" y="284" width="76" height="6" rx="3" fill="#B5ABC9" opacity="0.7"/>
+            </g>
+
+            <!-- Pot Tanaman Kanan -->
+            <g transform="translate(442, 165)">
+              <path d="M35 64 C22 46, 18 22, 32 8 C46 18, 46 44, 40 64Z" fill="#34D399"/>
+              <path d="M40 64 C48 42, 68 22, 76 34 C72 52, 54 64, 44 64Z" fill="#6EE7B7"/>
+              <path d="M62 68 C74 74, 82 94, 76 112" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="76" cy="112" r="7" fill="#34D399"/>
+              <circle cx="72" cy="92" r="6" fill="#6EE7B7"/>
+              <rect x="18" y="60" width="52" height="58" rx="18" fill="#FDBA74"/>
+              <path d="M18 96 Q44 104 70 96 L70 102 C70 112 62 118 52 118 L36 118 C26 118 18 112 18 102 Z" fill="#FDE6D8"/>
+            </g>
+
+            <!-- Buku Catatan Lavender & Pena di Depan Meja -->
+            <g transform="translate(310, 304)">
+              <rect x="0" y="6" width="110" height="44" rx="8" transform="skewX(-18)" fill="#C4B5FD"/>
+              <rect x="4" y="0" width="106" height="40" rx="7" transform="skewX(-18)" fill="#A78BFA"/>
+              <rect x="8" y="34" width="96" height="8" rx="4" transform="skewX(-18)" fill="#F5F3FF"/>
+            </g>
+            <g transform="translate(272, 336)">
+              <rect x="0" y="0" width="76" height="10" rx="5" transform="rotate(8)" fill="#FDE68A"/>
+              <rect x="64" y="0" width="14" height="10" rx="3" transform="rotate(8)" fill="#F59E0B"/>
+            </g>
+            <!-- Mouse / Pebble Mint -->
+            <ellipse cx="222" cy="332" rx="22" ry="11" fill="#A7F3D0"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function getCategoryIconSvg(kind) {
+      if (kind === "apps") {
+        return `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 drop-shadow-sm" fill="none">
+            <rect x="6" y="10" width="52" height="44" rx="16" fill="#FFFFFF" opacity="0.7"/>
+            <rect x="14" y="16" width="16" height="16" rx="5" fill="#FB7185"/>
+            <rect x="34" y="16" width="16" height="16" rx="8" fill="#FBBF24"/>
+            <rect x="14" y="36" width="16" height="14" rx="5" fill="#34D399"/>
+            <rect x="34" y="36" width="16" height="14" rx="5" fill="#A78BFA"/>
+          </svg>
+        `;
+      }
+      if (kind === "admins") {
+        return `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 drop-shadow-sm" fill="none">
+            <rect x="8" y="12" width="48" height="40" rx="12" fill="#FFFFFF" opacity="0.85"/>
+            <rect x="8" y="12" width="48" height="12" rx="6" fill="#A78BFA"/>
+            <circle cx="16" cy="18" r="2.2" fill="#FFFFFF"/>
+            <circle cx="23" cy="18" r="2.2" fill="#FFFFFF"/>
+            <rect x="15" y="30" width="22" height="14" rx="4" fill="#DDD6FE"/>
+            <rect x="41" y="30" width="10" height="5" rx="2.5" fill="#FDE047"/>
+            <rect x="41" y="39" width="10" height="5" rx="2.5" fill="#C4B5FD"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 drop-shadow-sm" fill="none">
+          <rect x="10" y="14" width="44" height="36" rx="12" fill="#FFFFFF" opacity="0.85"/>
+          <rect x="18" y="32" width="6" height="12" rx="3" fill="#FBBF24"/>
+          <rect x="29" y="24" width="6" height="20" rx="3" fill="#A78BFA"/>
+          <rect x="40" y="28" width="6" height="16" rx="3" fill="#34D399"/>
+        </svg>
+      `;
+    }
+
+    function getAppCoverSvg(themeColor = "mint", title = "") {
+      const themes = {
+        mint: { bg: "from-[#D6F0E6] to-[#ECFDF5]", accent: "#10B981", soft: "#A7F3D0" },
+        periwinkle: { bg: "from-[#DCE5FC] to-[#EEF2FF]", accent: "#6366F1", soft: "#C7D2FE" },
+        peach: { bg: "from-[#FCE7E2] to-[#FFF7ED]", accent: "#F97316", soft: "#FED7AA" },
+        lavender: { bg: "from-[#EFE8FD] to-[#FAF5FF]", accent: "#8B5CF6", soft: "#DDD6FE" }
+      };
+      const t = themes[themeColor] || themes.mint;
+      const shortLabel = escapeHtml(title.slice(0, 18) || "Aplikasi");
+
+      return `
+        <div class="w-full aspect-[16/10] rounded-xl bg-gradient-to-br ${t.bg} relative overflow-hidden flex items-center justify-center p-4">
+          <div class="w-40 h-28 bg-white/90 rounded-2xl shadow-md border border-white p-3 flex flex-col justify-between transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1">
+                <span class="w-2 h-2 rounded-full" style="background:${t.accent}"></span>
+                <span class="w-2 h-2 rounded-full" style="background:${t.soft}"></span>
+              </div>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FDFBF9] text-[#6B5E6D] truncate max-w-[85px]">${shortLabel}</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-2.5 w-3/4 rounded-full" style="background:${t.soft}"></div>
+              <div class="h-2 w-1/2 rounded-full bg-gray-100"></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="h-6 flex-1 rounded-lg" style="background:${t.soft}; opacity:0.65"></div>
+              <div class="h-6 w-8 rounded-lg bg-[#F7CE46]"></div>
+            </div>
+          </div>
+          <div class="absolute -bottom-3 -right-3 w-16 h-16 rounded-full opacity-35" style="background:${t.accent}"></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // LOGIKA AKSES & AUTENTIKASI HYBRID
+    // =========================================================================
+    function canAccessItem(item) {
+      if (!item || item.accessType !== "member") return true;
+      return Boolean(state.currentUser);
+    }
+
+    function openLoginModal(defaultTab = "user") {
+      const demoBoxHtml = IS_PREVIEW ? `
+        <div class="mb-4 p-3.5 rounded-2xl bg-[#FEF4DA] border border-amber-200/80 text-xs text-[#2D1E2F]">
+          <div class="flex items-center gap-2 font-bold mb-1">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-amber-600"></i>
+            <span>Mode Preview Aktif — Akun Uji Coba</span>
+          </div>
+          <p class="text-[#6B5E6D] leading-relaxed">
+            <strong>User/Peserta:</strong> username <code class="bg-white/80 px-1.5 py-0.5 rounded">guru01</code> atau <code class="bg-white/80 px-1.5 py-0.5 rounded">siswa01</code>, sandi <code class="bg-white/80 px-1.5 py-0.5 rounded">123456</code><br/>
+            <strong>Admin:</strong> email <code class="bg-white/80 px-1.5 py-0.5 rounded">admin@lumaedu.id</code>, sandi <code class="bg-white/80 px-1.5 py-0.5 rounded">admin123</code>
+          </p>
+        </div>
+      ` : "";
+
+      openModal(`
+        <div class="p-6 sm:p-7 overflow-y-auto">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2.5">
+              ${getBrandLogoSvg()}
+              <div>
+                <h3 class="text-xl font-bold text-[#2D1E2F]">Masuk Portal</h3>
+                <p class="text-xs text-[#6B5E6D]">Pilih jenis akses Anda</p>
+              </div>
+            </div>
+            <button type="button" id="close-login-modal" class="p-2 rounded-full hover:bg-gray-100 text-[#6B5E6D]">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          ${demoBoxHtml}
+
+          <!-- Tab Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#FAF7F5] border border-[#E6DCE8] rounded-full mb-5">
+            <button type="button" id="tab-login-user" class="py-2 px-4 rounded-full text-sm font-semibold transition">
+              User / Peserta
+            </button>
+            <button type="button" id="tab-login-admin" class="py-2 px-4 rounded-full text-sm font-semibold transition">
+              Admin (Auth)
+            </button>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div id="login-user-fields" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1.5">Username / ID Pengguna</label>
+                <input type="text" id="login-username" placeholder="Masukkan username Anda"
+                  class="w-full px-4 py-3 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+            </div>
+
+            <div id="login-admin-fields" class="space-y-4 hidden">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1.5">Email Admin</label>
+                <input type="email" id="login-email" placeholder="admin@sekolah.sch.id"
+                  class="w-full px-4 py-3 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1.5">Kata Sandi</label>
+              <input type="password" id="login-password" required placeholder="••••••••"
+                class="w-full px-4 py-3 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+
+            <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+
+            <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-full btn-pill-primary font-bold text-sm flex items-center justify-center gap-2">
+              <span>Masuk Sekarang</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      `, "max-w-md");
+
+      let activeTab = defaultTab;
+      const tabUserBtn = document.getElementById("tab-login-user");
+      const tabAdminBtn = document.getElementById("tab-login-admin");
+      const userFields = document.getElementById("login-user-fields");
+      const adminFields = document.getElementById("login-admin-fields");
+      const errBox = document.getElementById("login-error-box");
+
+      function switchTab(tab) {
+        activeTab = tab;
+        errBox.classList.add("hidden");
+        if (tab === "user") {
+          tabUserBtn.className = "py-2 px-4 rounded-full text-sm font-semibold bg-white text-[#2D1E2F] shadow-sm transition";
+          tabAdminBtn.className = "py-2 px-4 rounded-full text-sm font-semibold text-[#6B5E6D] hover:text-[#2D1E2F] transition";
+          userFields.classList.remove("hidden");
+          adminFields.classList.add("hidden");
+        } else {
+          tabAdminBtn.className = "py-2 px-4 rounded-full text-sm font-semibold bg-white text-[#2D1E2F] shadow-sm transition";
+          tabUserBtn.className = "py-2 px-4 rounded-full text-sm font-semibold text-[#6B5E6D] hover:text-[#2D1E2F] transition";
+          adminFields.classList.remove("hidden");
+          userFields.classList.add("hidden");
+        }
+      }
+
+      switchTab(defaultTab);
+      tabUserBtn.onclick = () => switchTab("user");
+      tabAdminBtn.onclick = () => switchTab("admin");
+      document.getElementById("close-login-modal").onclick = closeModal;
+
+      document.getElementById("login-form").onsubmit = async (e) => {
+        e.preventDefault();
+        errBox.classList.add("hidden");
+        const submitBtn = document.getElementById("login-submit-btn");
+        const password = document.getElementById("login-password").value.trim();
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Memverifikasi...</span>`;
+
+        try {
+          if (activeTab === "admin") {
+            const email = document.getElementById("login-email").value.trim();
+            if (!email || !password) throw new Error("Email dan kata sandi wajib diisi.");
+
+            if (IS_PREVIEW) {
+              if (email === "admin@lumaedu.id" && password === "admin123") {
+                state.currentUser = {
+                  role: "admin",
+                  id: "demo-admin-uid",
+                  name: "Administrator",
+                  identifier: email
+                };
+                closeModal();
+                state.viewMode = "dashboard";
+                state.dashboardTab = "overview";
+                showToast("Berhasil masuk sebagai Admin (Mode Preview).", "success");
+                render();
+              } else {
+                throw new Error("Email atau kata sandi Admin demo tidak sesuai.");
+              }
+            } else {
+              if (!auth) throw new Error("Firebase Authentication belum terkonfigurasi.");
+              await signInWithEmailAndPassword(auth, email, password);
+              closeModal();
+              state.viewMode = "dashboard";
+              state.dashboardTab = "overview";
+              showToast("Selamat datang kembali, Admin!", "success");
+              render();
+            }
+          } else {
+            // Hybrid User Login via koleksi Firestore 'users'
+            const username = document.getElementById("login-username").value.trim();
+            if (!username || !password) throw new Error("Username dan kata sandi wajib diisi.");
+
+            if (IS_PREVIEW) {
+              const found = state.users.find(
+                (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+              );
+              if (!found) throw new Error("Username atau kata sandi peserta salah.");
+              if (found.isActive === false) throw new Error("Akun Anda sedang dinonaktifkan oleh Admin.");
+
+              state.currentUser = {
+                role: "user",
+                id: found.id,
+                name: found.fullName,
+                identifier: found.username,
+                roleLabel: found.roleLabel
+              };
+              closeModal();
+              state.viewMode = "dashboard";
+              state.dashboardTab = "overview";
+              showToast(`Selamat datang, ${found.fullName}!`, "success");
+              render();
+            } else {
+              if (!db) throw new Error("Database Firestore belum terhubung.");
+              const q = query(collection(db, "users"), where("username", "==", username));
+              const snap = await getDocs(q);
+              let matchedDoc = null;
+              snap.forEach((docItem) => {
+                const d = docItem.data();
+                if (d.password === password) {
+                  matchedDoc = { id: docItem.id, ...d };
+                }
+              });
+
+              if (!matchedDoc) {
+                throw new Error("Username atau kata sandi tidak ditemukan di database.");
+              }
+              if (matchedDoc.isActive === false) {
+                throw new Error("Akun ini dinonaktifkan. Hubungi Admin sekolah.");
+              }
+
+              state.currentUser = {
+                role: "user",
+                id: matchedDoc.id,
+                name: matchedDoc.fullName || matchedDoc.username,
+                identifier: matchedDoc.username,
+                roleLabel: matchedDoc.roleLabel || "Peserta"
+              };
+              closeModal();
+              state.viewMode = "dashboard";
+              state.dashboardTab = "overview";
+              showToast(`Selamat datang, ${state.currentUser.name}!`, "success");
+              render();
+            }
+          }
+        } catch (err) {
+          let msg = err.message || "Terjadi kesalahan saat masuk.";
+          if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+            msg = "Email atau kata sandi Admin tidak valid.";
+          }
+          errBox.textContent = msg;
+          errBox.classList.remove("hidden");
+        } finally {
+          if (document.getElementById("login-submit-btn")) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>Masuk Sekarang</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }
+      };
+    }
+
+    async function handleLogout() {
+      try {
+        if (!IS_PREVIEW && state.currentUser?.role === "admin" && auth) {
+          await signOut(auth);
+        }
+        state.currentUser = null;
+        if (unsubUsers) {
+          unsubUsers();
+          unsubUsers = null;
+        }
+        if (!IS_PREVIEW) state.users = [];
+        state.viewMode = "landing";
+        state.dashboardTab = "overview";
+        showToast("Anda telah keluar dari portal.", "info");
+        render();
+      } catch (err) {
+        showToast("Gagal keluar: " + err.message, "error");
+      }
+    }
+
+    // =========================================================================
+    // MODAL DETAIL ITEM (APLIKASI & ADMINISTRASI)
+    // =========================================================================
+    function openItemDetail(kind, id) {
+      const item = kind === "app"
+        ? state.apps.find((a) => a.id === id)
+        : state.administrations.find((a) => a.id === id);
+
+      if (!item) return;
+
+      if (!canAccessItem(item)) {
+        showToast("Item ini khusus anggota. Silakan masuk terlebih dahulu.", "warning");
+        openLoginModal("user");
+        return;
+      }
+
+      const isApp = kind === "app";
+      const targetUrl = isApp ? item.appUrl : item.fileUrl;
+      const badgeLabel = isApp ? item.category : item.docType;
+
+      openModal(`
+        <div class="p-6 sm:p-7 overflow-y-auto">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${isApp ? "bg-[#EFE8FD] text-violet-800" : "bg-[#FCE7E2] text-rose-800"}">
+                ${escapeHtml(badgeLabel)}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold ${item.accessType === "member" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">
+                ${item.accessType === "member" ? "Khusus Anggota" : "Akses Publik"}
+              </span>
+            </div>
+            <button type="button" id="close-detail-modal" class="p-1.5 rounded-full hover:bg-gray-100 text-[#6B5E6D]">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          ${isApp ? `<div class="mb-5">${getAppCoverSvg(item.themeColor, item.title)}</div>` : ""}
+
+          <h3 class="text-2xl font-bold text-[#2D1E2F] mb-2">${escapeHtml(item.title)}</h3>
+
+          ${!isApp ? `
+            <div class="flex flex-wrap gap-3 text-xs font-medium text-[#6B5E6D] mb-4">
+              <span class="inline-flex items-center gap-1.5 bg-[#FAF7F5] px-3 py-1.5 rounded-xl border border-[#E6DCE8]">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-violet-600"></i> ${escapeHtml(item.subject || "-")}
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-[#FAF7F5] px-3 py-1.5 rounded-xl border border-[#E6DCE8]">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-600"></i> ${escapeHtml(item.gradeLevel || "-")}
+              </span>
+            </div>
+          ` : ""}
+
+          <p class="text-sm text-[#6B5E6D] leading-relaxed mb-6">${escapeHtml(item.description)}</p>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-[#E6DCE8]">
+            <button type="button" id="copy-link-detail" class="px-4 py-2.5 rounded-full border border-[#E6DCE8] text-xs font-semibold text-[#2D1E2F] hover:bg-[#FAF7F5] inline-flex items-center gap-2 transition">
+              <i data-lucide="link" class="w-4 h-4"></i> Salin Tautan
+            </button>
+            <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer"
+              class="px-6 py-2.5 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2">
+              <span>${isApp ? "Buka Aplikasi" : "Buka / Unduh Berkas"}</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      `, "max-w-lg");
+
+      document.getElementById("close-detail-modal").onclick = closeModal;
+      document.getElementById("copy-link-detail").onclick = () => copyTextSafe(targetUrl, "Tautan berhasil disalin.");
+    }
+
+    // =========================================================================
+    // CRUD HANDLERS (ADMIN ONLY — DUAL MODE)
+    // =========================================================================
+    function openAppFormModal(existingId = null) {
+      const existing = existingId ? state.apps.find((a) => a.id === existingId) : null;
+
+      openModal(`
+        <div class="p-6 sm:p-7 overflow-y-auto">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold text-[#2D1E2F]">${existing ? "Edit Aplikasi Pembelajaran" : "Tambah Aplikasi Pembelajaran"}</h3>
+            <button type="button" id="close-app-form" class="p-2 rounded-full hover:bg-gray-100 text-[#6B5E6D]">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <form id="app-crud-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Nama Aplikasi</label>
+              <input type="text" id="app-title" required value="${escapeHtml(existing?.title || "")}" placeholder="Contoh: Kuis Pintar Bahasa"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Kategori</label>
+                <select id="app-category" class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">
+                  ${["Media Interaktif", "Kuis & Game", "Simulasi", "Manajemen Kelas"].map((c) => `
+                    <option value="${c}" ${existing?.category === c ? "selected" : ""}>${c}</option>
+                  `).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Warna Sampul Pastel</label>
+                <select id="app-theme" class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">
+                  <option value="mint" ${existing?.themeColor === "mint" ? "selected" : ""}>Mint Pastel</option>
+                  <option value="periwinkle" ${existing?.themeColor === "periwinkle" ? "selected" : ""}>Periwinkle Biru</option>
+                  <option value="peach" ${existing?.themeColor === "peach" ? "selected" : ""}>Peach Hangat</option>
+                  <option value="lavender" ${existing?.themeColor === "lavender" ? "selected" : ""}>Lavender Lembut</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Tautan Aplikasi (URL)</label>
+                <input type="url" id="app-url" required value="${escapeHtml(existing?.appUrl || "")}" placeholder="https://..."
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Hak Akses</label>
+                <select id="app-access" class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">
+                  <option value="public" ${existing?.accessType !== "member" ? "selected" : ""}>Publik (Semua Pengunjung)</option>
+                  <option value="member" ${existing?.accessType === "member" ? "selected" : ""}>Khusus Anggota (Wajib Login)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Deskripsi Singkat</label>
+              <textarea id="app-desc" rows="3" required placeholder="Jelaskan kegunaan aplikasi ini..."
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">${escapeHtml(existing?.description || "")}</textarea>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="button" id="cancel-app-form" class="px-5 py-2.5 rounded-full border border-[#E6DCE8] text-sm font-semibold text-[#6B5E6D]">Batal</button>
+              <button type="submit" id="save-app-btn" class="px-6 py-2.5 rounded-full btn-pill-primary text-sm font-bold">Simpan Aplikasi</button>
+            </div>
+          </form>
+        </div>
+      `, "max-w-lg");
+
+      document.getElementById("close-app-form").onclick = closeModal;
+      document.getElementById("cancel-app-form").onclick = closeModal;
+      document.getElementById("app-crud-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const payload = {
+          title: document.getElementById("app-title").value.trim(),
+          category: document.getElementById("app-category").value,
+          themeColor: document.getElementById("app-theme").value,
+          appUrl: document.getElementById("app-url").value.trim(),
+          accessType: document.getElementById("app-access").value,
+          description: document.getElementById("app-desc").value.trim()
+        };
+
+        try {
+          if (IS_PREVIEW) {
+            if (existing) {
+              Object.assign(existing, payload);
+            } else {
+              state.apps.unshift({ id: "app-" + Date.now(), ...payload, createdAt: Date.now() });
+            }
+            closeModal();
+            showToast("Aplikasi berhasil disimpan (Mode Preview).", "success");
+            render();
+          } else {
+            if (existing) {
+              await updateDoc(doc(db, "apps", existing.id), payload);
+            } else {
+              await addDoc(collection(db, "apps"), { ...payload, createdAt: serverTimestamp() });
+            }
+            closeModal();
+            showToast("Aplikasi berhasil disimpan ke Firestore.", "success");
+          }
+        } catch (err) {
+          showToast("Gagal menyimpan aplikasi: " + err.message, "error");
+        }
+      };
+    }
+
+    function deleteApp(id) {
+      const target = state.apps.find((a) => a.id === id);
+      if (!target) return;
+      openConfirmModal({
+        title: "Hapus Aplikasi?",
+        message: `Aplikasi "${target.title}" akan dihapus secara permanen dari portal.`,
+        onConfirm: async () => {
+          try {
+            if (IS_PREVIEW) {
+              state.apps = state.apps.filter((a) => a.id !== id);
+              showToast("Aplikasi dihapus (Mode Preview).", "success");
+              render();
+            } else {
+              await deleteDoc(doc(db, "apps", id));
+              showToast("Aplikasi dihapus dari Firestore.", "success");
+            }
+          } catch (err) {
+            showToast("Gagal menghapus: " + err.message, "error");
+          }
+        }
+      });
+    }
+
+    function openAdminDocFormModal(existingId = null) {
+      const existing = existingId ? state.administrations.find((a) => a.id === existingId) : null;
+
+      openModal(`
+        <div class="p-6 sm:p-7 overflow-y-auto">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold text-[#2D1E2F]">${existing ? "Edit Dokumen Administrasi" : "Tambah Dokumen Administrasi"}</h3>
+            <button type="button" id="close-doc-form" class="p-2 rounded-full hover:bg-gray-100 text-[#6B5E6D]">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <form id="doc-crud-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Judul Dokumen</label>
+              <input type="text" id="doc-title" required value="${escapeHtml(existing?.title || "")}" placeholder="Contoh: Modul Ajar Matematika Fase D"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Jenis Administrasi</label>
+                <select id="doc-type" class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">
+                  ${["Modul Ajar", "ATP / Silabus", "LKPD", "Prota / Promes", "Asesmen"].map((t) => `
+                    <option value="${t}" ${existing?.docType === t ? "selected" : ""}>${t}</option>
+                  `).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Hak Akses</label>
+                <select id="doc-access" class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">
+                  <option value="public" ${existing?.accessType !== "member" ? "selected" : ""}>Publik</option>
+                  <option value="member" ${existing?.accessType === "member" ? "selected" : ""}>Khusus Anggota</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Mata Pelajaran / Bidang</label>
+                <input type="text" id="doc-subject" required value="${escapeHtml(existing?.subject || "")}" placeholder="Contoh: IPA Terpadu"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Jenjang / Kelas / Fase</label>
+                <input type="text" id="doc-grade" required value="${escapeHtml(existing?.gradeLevel || "")}" placeholder="Contoh: Fase D (Kelas 8)"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Tautan Berkas / Google Drive / PDF (URL)</label>
+              <input type="url" id="doc-url" required value="${escapeHtml(existing?.fileUrl || "")}" placeholder="https://..."
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Keterangan Singkat</label>
+              <textarea id="doc-desc" rows="3" required placeholder="Ringkasan isi dokumen..."
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">${escapeHtml(existing?.description || "")}</textarea>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="button" id="cancel-doc-form" class="px-5 py-2.5 rounded-full border border-[#E6DCE8] text-sm font-semibold text-[#6B5E6D]">Batal</button>
+              <button type="submit" class="px-6 py-2.5 rounded-full btn-pill-primary text-sm font-bold">Simpan Dokumen</button>
+            </div>
+          </form>
+        </div>
+      `, "max-w-lg");
+
+      document.getElementById("close-doc-form").onclick = closeModal;
+      document.getElementById("cancel-doc-form").onclick = closeModal;
+      document.getElementById("doc-crud-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const payload = {
+          title: document.getElementById("doc-title").value.trim(),
+          docType: document.getElementById("doc-type").value,
+          accessType: document.getElementById("doc-access").value,
+          subject: document.getElementById("doc-subject").value.trim(),
+          gradeLevel: document.getElementById("doc-grade").value.trim(),
+          fileUrl: document.getElementById("doc-url").value.trim(),
+          description: document.getElementById("doc-desc").value.trim()
+        };
+
+        try {
+          if (IS_PREVIEW) {
+            if (existing) {
+              Object.assign(existing, payload, { updatedAt: Date.now() });
+            } else {
+              state.administrations.unshift({ id: "adm-" + Date.now(), ...payload, updatedAt: Date.now() });
+            }
+            closeModal();
+            showToast("Dokumen administrasi disimpan (Mode Preview).", "success");
+            render();
+          } else {
+            if (existing) {
+              await updateDoc(doc(db, "administrations", existing.id), { ...payload, updatedAt: serverTimestamp() });
+            } else {
+              await addDoc(collection(db, "administrations"), { ...payload, updatedAt: serverTimestamp() });
+            }
+            closeModal();
+            showToast("Dokumen administrasi berhasil disimpan.", "success");
+          }
+        } catch (err) {
+          showToast("Gagal menyimpan dokumen: " + err.message, "error");
+        }
+      };
+    }
+
+    function deleteAdminDoc(id) {
+      const target = state.administrations.find((a) => a.id === id);
+      if (!target) return;
+      openConfirmModal({
+        title: "Hapus Dokumen?",
+        message: `Dokumen "${target.title}" akan dihapus dari bank administrasi.`,
+        onConfirm: async () => {
+          try {
+            if (IS_PREVIEW) {
+              state.administrations = state.administrations.filter((a) => a.id !== id);
+              showToast("Dokumen dihapus (Mode Preview).", "success");
+              render();
+            } else {
+              await deleteDoc(doc(db, "administrations", id));
+              showToast("Dokumen dihapus dari Firestore.", "success");
+            }
+          } catch (err) {
+            showToast("Gagal menghapus dokumen: " + err.message, "error");
+          }
+        }
+      });
+    }
+
+    function openUserFormModal(existingId = null) {
+      const existing = existingId ? state.users.find((u) => u.id === existingId) : null;
+
+      openModal(`
+        <div class="p-6 sm:p-7 overflow-y-auto">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold text-[#2D1E2F]">${existing ? "Edit Akun Pengguna" : "Tambah Akun Pengguna"}</h3>
+            <button type="button" id="close-user-form" class="p-2 rounded-full hover:bg-gray-100 text-[#6B5E6D]">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <form id="user-crud-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Nama Lengkap</label>
+              <input type="text" id="usr-fullname" required value="${escapeHtml(existing?.fullName || "")}" placeholder="Nama Guru / Siswa"
+                class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Username / ID Login</label>
+                <input type="text" id="usr-username" required value="${escapeHtml(existing?.username || "")}" placeholder="Contoh: guru02"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Kata Sandi</label>
+                <input type="text" id="usr-password" required value="${escapeHtml(existing?.password || "")}" placeholder="Minimal 6 karakter"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Peran / Kelas</label>
+                <input type="text" id="usr-role" required value="${escapeHtml(existing?.roleLabel || "")}" placeholder="Contoh: Guru Mapel / Siswa 8A"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Status Akun</label>
+                <select id="usr-active" class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">
+                  <option value="true" ${existing?.isActive !== false ? "selected" : ""}>Aktif</option>
+                  <option value="false" ${existing?.isActive === false ? "selected" : ""}>Nonaktif</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="button" id="cancel-user-form" class="px-5 py-2.5 rounded-full border border-[#E6DCE8] text-sm font-semibold text-[#6B5E6D]">Batal</button>
+              <button type="submit" class="px-6 py-2.5 rounded-full btn-pill-primary text-sm font-bold">Simpan Pengguna</button>
+            </div>
+          </form>
+        </div>
+      `, "max-w-lg");
+
+      document.getElementById("close-user-form").onclick = closeModal;
+      document.getElementById("cancel-user-form").onclick = closeModal;
+      document.getElementById("user-crud-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const username = document.getElementById("usr-username").value.trim();
+        const payload = {
+          fullName: document.getElementById("usr-fullname").value.trim(),
+          username,
+          password: document.getElementById("usr-password").value.trim(),
+          roleLabel: document.getElementById("usr-role").value.trim(),
+          isActive: document.getElementById("usr-active").value === "true"
+        };
+
+        // Cek duplikasi username
+        const dup = state.users.find((u) => u.username.toLowerCase() === username.toLowerCase() && u.id !== existingId);
+        if (dup) {
+          showToast("Username sudah digunakan oleh akun lain.", "warning");
+          return;
+        }
+
+        try {
+          if (IS_PREVIEW) {
+            if (existing) {
+              Object.assign(existing, payload);
+            } else {
+              state.users.unshift({ id: "usr-" + Date.now(), ...payload, createdAt: Date.now() });
+            }
+            closeModal();
+            showToast("Akun pengguna disimpan (Mode Preview).", "success");
+            render();
+          } else {
+            if (existing) {
+              await updateDoc(doc(db, "users", existing.id), payload);
+            } else {
+              await addDoc(collection(db, "users"), { ...payload, createdAt: serverTimestamp() });
+            }
+            closeModal();
+            showToast("Akun pengguna berhasil disimpan ke Firestore.", "success");
+          }
+        } catch (err) {
+          showToast("Gagal menyimpan pengguna: " + err.message, "error");
+        }
+      };
+    }
+
+    function deleteUserAccount(id) {
+      const target = state.users.find((u) => u.id === id);
+      if (!target) return;
+      openConfirmModal({
+        title: "Hapus Akun Pengguna?",
+        message: `Akun "${target.fullName}" (${target.username}) akan dihapus dan tidak dapat login lagi.`,
+        onConfirm: async () => {
+          try {
+            if (IS_PREVIEW) {
+              state.users = state.users.filter((u) => u.id !== id);
+              showToast("Akun pengguna dihapus (Mode Preview).", "success");
+              render();
+            } else {
+              await deleteDoc(doc(db, "users", id));
+              showToast("Akun pengguna dihapus.", "success");
+            }
+          } catch (err) {
+            showToast("Gagal menghapus pengguna: " + err.message, "error");
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDER LANDING PAGE (SESUAI DESIGN SYSTEM BLUEPRINT)
+    // =========================================================================
+    function renderLandingPage() {
+      const s = state.portalSettings;
+      const appCategories = ["Semua", "Media Interaktif", "Kuis & Game", "Simulasi", "Manajemen Kelas"];
+      const adminTypes = ["Semua", "Modul Ajar", "ATP / Silabus", "LKPD", "Prota / Promes", "Asesmen"];
+
+      const filteredApps = state.apps.filter((item) => {
+        const matchCat = state.appCategoryFilter === "Semua" || item.category === state.appCategoryFilter;
+        const q = state.appSearch.toLowerCase();
+        const matchSearch = !q || item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const filteredAdmins = state.administrations.filter((item) => {
+        const matchType = state.adminTypeFilter === "Semua" || item.docType === state.adminTypeFilter;
+        const q = state.adminSearch.toLowerCase();
+        const matchSearch = !q || item.title.toLowerCase().includes(q) || (item.subject || "").toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+        return matchType && matchSearch;
+      });
+
+      return `
+        <!-- Preview Mode Banner (HANYA MUNCUL JIKA IS_PREVIEW === true) -->
+        ${IS_PREVIEW ? `
+          <div class="bg-[#2D1E2F] text-[#FDFBF9] text-xs py-2 px-4 text-center flex flex-wrap items-center justify-center gap-2 z-50">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-[#F7CE46]">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Mode Preview Uji Coba
+            </span>
+            <span class="opacity-85">Data berjalan sementara di memori. Ubah <code class="bg-white/15 px-1.5 py-0.5 rounded">IS_PREVIEW = false</code> saat deploy ke Firebase.</span>
+          </div>
+        ` : ""}
+
+        <!-- Top Navbar Glassmorphism -->
+        <header class="sticky top-0 z-40 glass-surface border-b border-[#E6DCE8]/60">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+              ${getBrandLogoSvg()}
+              <span class="font-display font-extrabold text-xl tracking-tight text-[#2D1E2F]">${escapeHtml(s.brandName)}</span>
+            </a>
+
+            <!-- Nav Links Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#6B5E6D]">
+              <a href="#hero" class="hover:text-[#2D1E2F] transition">Beranda</a>
+              <a href="#layanan" class="hover:text-[#2D1E2F] transition">Layanan</a>
+              <a href="#aplikasi" class="hover:text-[#2D1E2F] transition">Aplikasi</a>
+              <a href="#administrasi" class="hover:text-[#2D1E2F] transition">Administrasi</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5">
+              ${state.currentUser ? `
+                <button type="button" data-action="go-dashboard" class="px-5 py-2.5 rounded-full btn-pill-primary text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+                  <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                  <span>Buka Portal</span>
+                </button>
+              ` : `
+                <button type="button" data-action="open-login" class="px-5 py-2.5 rounded-full btn-pill-primary text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+                  <span>Masuk Portal</span>
+                </button>
+              `}
+              <button type="button" data-action="toggle-mobile-nav" class="md:hidden p-2.5 rounded-full border border-[#E6DCE8] text-[#2D1E2F] hover:bg-white transition" aria-label="Menu">
+                <i data-lucide="${state.mobileLandingMenuOpen ? "x" : "menu"}" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dropdown Mobile Landing Menu -->
+          ${state.mobileLandingMenuOpen ? `
+            <div class="md:hidden border-t border-[#E6DCE8] bg-white/95 px-4 py-4 space-y-2">
+              <a href="#hero" data-action="close-mobile-nav" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#2D1E2F] hover:bg-[#FAF7F5]">Beranda</a>
+              <a href="#layanan" data-action="close-mobile-nav" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#2D1E2F] hover:bg-[#FAF7F5]">Pilar Layanan</a>
+              <a href="#aplikasi" data-action="close-mobile-nav" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#2D1E2F] hover:bg-[#FAF7F5]">Katalog Aplikasi</a>
+              <a href="#administrasi" data-action="close-mobile-nav" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#2D1E2F] hover:bg-[#FAF7F5]">Bank Administrasi</a>
+            </div>
+          ` : ""}
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mesh relative pt-10 pb-20 sm:pt-14 sm:pb-28 overflow-hidden">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+              <!-- Teks Hero (5 kolom) -->
+              <div class="lg:col-span-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 border border-[#E6DCE8] text-xs font-semibold text-[#6B5E6D] mb-5 shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Ekosistem Digital Pendidikan</span>
+                </div>
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-[#2D1E2F] leading-[1.08] tracking-tight mb-5">
+                  ${escapeHtml(s.heroTitle)}
+                </h1>
+                <p class="text-base sm:text-lg text-[#6B5E6D] leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                  ${escapeHtml(s.heroSubtitle)}
+                </p>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                  <a href="#aplikasi" class="px-7 py-3.5 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2">
+                    <span>Jelajahi Aplikasi</span>
+                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#administrasi" class="px-6 py-3.5 rounded-full bg-white/85 border border-[#E6DCE8] text-sm font-semibold text-[#2D1E2F] hover:bg-white transition inline-flex items-center gap-2 shadow-sm">
+                    <i data-lucide="folder-open" class="w-4 h-4 text-violet-600"></i>
+                    <span>Administrasi Guru</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Visual 3D Pastel Mockup (7 kolom) -->
+              <div class="lg:col-span-7">
+                ${getHeroIllustrationSvg()}
+              </div>
+            </div>
+          </div>
+
+          <!-- Gelombang Bawah Hero -->
+          <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none">
+            <svg viewBox="0 0 1440 80" class="w-full h-10 sm:h-16" preserveAspectRatio="none">
+              <path d="M0,32 C320,84 1120,-12 1440,42 L1440,80 L0,80 Z" fill="#FDFBF9"></path>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Pilar Layanan (3 Kartu Pastel) -->
+        <section id="layanan" class="py-12 sm:py-16 bg-[#FDFBF9]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#2D1E2F] mb-2">Pilar Layanan Kami</h2>
+              <p class="text-sm sm:text-base text-[#6B5E6D]">Solusi terpadu untuk aktivitas belajar mengajar harian Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <a href="#aplikasi" class="group rounded-3xl bg-[#FCE7E2] p-6 sm:p-7 flex items-start gap-4 hover:-translate-y-1 transition-all duration-300 soft-card-shadow">
+                ${getCategoryIconSvg("apps")}
+                <div>
+                  <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1.5 group-hover:underline">Aplikasi Interaktif</h3>
+                  <p class="text-sm text-[#6B5E6D] leading-relaxed">Kumpulan media ajar digital, kuis seru, dan simulasi web siap pakai di kelas.</p>
+                </div>
+              </a>
+
+              <a href="#administrasi" class="group rounded-3xl bg-[#EFE8FD] p-6 sm:p-7 flex items-start gap-4 hover:-translate-y-1 transition-all duration-300 soft-card-shadow">
+                ${getCategoryIconSvg("admins")}
+                <div>
+                  <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1.5 group-hover:underline">Perangkat Administrasi</h3>
+                  <p class="text-sm text-[#6B5E6D] leading-relaxed">Arsip Modul Ajar, ATP, LKPD, Prota, dan Promes yang tersusun rapi per jenjang.</p>
+                </div>
+              </a>
+
+              <button type="button" data-action="${state.currentUser ? "go-dashboard" : "open-login"}" class="text-left group rounded-3xl bg-[#FEF4DA] p-6 sm:p-7 flex items-start gap-4 hover:-translate-y-1 transition-all duration-300 soft-card-shadow">
+                ${getCategoryIconSvg("eval")}
+                <div>
+                  <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1.5 group-hover:underline">Portal Anggota & Admin</h3>
+                  <p class="text-sm text-[#6B5E6D] leading-relaxed">Ruang akses khusus guru & peserta untuk berkas terbatas dan pengelolaan real-time.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Katalog Aplikasi Pembelajaran -->
+        <section id="aplikasi" class="py-12 sm:py-16 bg-[#FDFBF9]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#2D1E2F] mb-1.5">Aplikasi Pembelajaran</h2>
+                <p class="text-sm text-[#6B5E6D]">Pilih aplikasi interaktif untuk menunjang kegiatan belajar di kelas.</p>
+              </div>
+              <div class="relative w-full md:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-[#9C8FA0] absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="landing-app-search" value="${escapeHtml(state.appSearch)}" placeholder="Cari aplikasi..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#E6DCE8] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap gap-2 mb-7">
+              ${appCategories.map((cat) => {
+                const active = state.appCategoryFilter === cat;
+                return `
+                  <button type="button" data-app-filter="${escapeHtml(cat)}"
+                    class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${active ? "bg-[#2D1E2F] text-white shadow-sm" : "bg-white border border-[#E6DCE8] text-[#6B5E6D] hover:bg-[#FAF7F5]"}">
+                    ${escapeHtml(cat)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Grid Aplikasi -->
+            ${state.isLoadingData ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${[1, 2, 3].map(() => `
+                  <div class="bg-white rounded-3xl p-4 border border-[#E6DCE8]/60 animate-pulse space-y-4">
+                    <div class="w-full aspect-[16/10] rounded-2xl bg-[#FAF7F5]"></div>
+                    <div class="h-5 w-2/3 bg-[#FAF7F5] rounded-full"></div>
+                    <div class="h-4 w-full bg-[#FAF7F5] rounded-full"></div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : filteredApps.length === 0 ? `
+              <div class="bg-white rounded-3xl border border-[#E6DCE8] p-10 text-center soft-card-shadow">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#EFE8FD] text-violet-600 flex items-center justify-center mb-3">
+                  <i data-lucide="layout-grid" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1">Belum ada aplikasi tersedia</h3>
+                <p class="text-sm text-[#6B5E6D]">${state.appSearch || state.appCategoryFilter !== "Semua" ? "Coba ubah kata kunci atau filter kategori." : "Admin dapat menambahkan aplikasi melalui Portal Admin."}</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${filteredApps.map((app) => {
+                  const locked = !canAccessItem(app);
+                  return `
+                    <article class="group bg-white rounded-3xl p-4 border border-[#E6DCE8]/70 soft-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                      ${getAppCoverSvg(app.themeColor, app.title)}
+                      <div class="pt-4 px-1 pb-1 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF7F5] border border-[#E6DCE8] text-[#6B5E6D]">
+                              ${escapeHtml(app.category)}
+                            </span>
+                            ${app.accessType === "member" ? `
+                              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${locked ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}">
+                                <i data-lucide="${locked ? "lock" : "unlock"}" class="w-3 h-3"></i> Anggota
+                              </span>
+                            ` : `
+                              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Publik</span>
+                            `}
+                          </div>
+                          <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1.5 line-clamp-1">${escapeHtml(app.title)}</h3>
+                          <p class="text-sm text-[#6B5E6D] leading-relaxed line-clamp-2 mb-4">${escapeHtml(app.description)}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-[#FAF7F5]">
+                          <span class="text-xs font-semibold text-[#9C8FA0]">${locked ? "Masuk untuk akses" : "Siap digunakan"}</span>
+                          <button type="button" data-open-detail="app:${escapeHtml(app.id)}"
+                            class="w-10 h-10 rounded-full bg-[#FDE68A] hover:bg-[#F7CE46] text-[#2D1E2F] flex items-center justify-center transition-transform group-hover:scale-105" aria-label="Buka Detail">
+                            <i data-lucide="${locked ? "lock" : "arrow-right"}" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </div>
+        </section>
+
+        <!-- Bank Administrasi Pembelajaran -->
+        <section id="administrasi" class="py-12 sm:py-16 bg-[#FDFBF9]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#2D1E2F] mb-1.5">Administrasi Pembelajaran</h2>
+                <p class="text-sm text-[#6B5E6D]">Akses cepat dokumen Modul Ajar, ATP, LKPD, dan perangkat asesmen.</p>
+              </div>
+              <div class="relative w-full md:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-[#9C8FA0] absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="landing-admin-search" value="${escapeHtml(state.adminSearch)}" placeholder="Cari dokumen atau mapel..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#E6DCE8] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+            </div>
+
+            <!-- Filter Jenis Administrasi -->
+            <div class="flex flex-wrap gap-2 mb-7">
+              ${adminTypes.map((t) => {
+                const active = state.adminTypeFilter === t;
+                return `
+                  <button type="button" data-admin-filter="${escapeHtml(t)}"
+                    class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${active ? "bg-[#2D1E2F] text-white shadow-sm" : "bg-white border border-[#E6DCE8] text-[#6B5E6D] hover:bg-[#FAF7F5]"}">
+                    ${escapeHtml(t)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Daftar Administrasi -->
+            ${state.isLoadingData ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${[1, 2].map(() => `
+                  <div class="bg-white rounded-3xl p-6 border border-[#E6DCE8]/60 animate-pulse h-36"></div>
+                `).join("")}
+              </div>
+            ` : filteredAdmins.length === 0 ? `
+              <div class="bg-white rounded-3xl border border-[#E6DCE8] p-10 text-center soft-card-shadow">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#FCE7E2] text-rose-500 flex items-center justify-center mb-3">
+                  <i data-lucide="file-text" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1">Belum ada dokumen administrasi</h3>
+                <p class="text-sm text-[#6B5E6D]">${state.adminSearch || state.adminTypeFilter !== "Semua" ? "Coba kata kunci lain atau pilih filter Semua." : "Admin dapat menambahkan perangkat ajar melalui Portal Admin."}</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${filteredAdmins.map((docItem) => {
+                  const locked = !canAccessItem(docItem);
+                  return `
+                    <article class="group bg-white rounded-3xl p-5 sm:p-6 border border-[#E6DCE8]/70 soft-card-shadow hover:-translate-y-0.5 transition-all duration-300 flex items-start justify-between gap-4">
+                      <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EFE8FD] text-violet-800">
+                            ${escapeHtml(docItem.docType)}
+                          </span>
+                          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF7F5] text-[#6B5E6D] border border-[#E6DCE8]">
+                            ${escapeHtml(docItem.subject)} • ${escapeHtml(docItem.gradeLevel)}
+                          </span>
+                          ${docItem.accessType === "member" ? `
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${locked ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}">
+                              <i data-lucide="${locked ? "lock" : "unlock"}" class="w-3 h-3"></i> Anggota
+                            </span>
+                          ` : ""}
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-[#2D1E2F] mb-1.5 line-clamp-1">${escapeHtml(docItem.title)}</h3>
+                        <p class="text-sm text-[#6B5E6D] leading-relaxed line-clamp-2">${escapeHtml(docItem.description)}</p>
+                      </div>
+                      <button type="button" data-open-detail="admin:${escapeHtml(docItem.id)}"
+                        class="w-11 h-11 shrink-0 rounded-full bg-[#FDE68A] hover:bg-[#F7CE46] text-[#2D1E2F] flex items-center justify-center transition-transform group-hover:scale-105 mt-1" aria-label="Buka Dokumen">
+                        <i data-lucide="${locked ? "lock" : "arrow-right"}" class="w-4 h-4"></i>
+                      </button>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </div>
+        </section>
+
+        <!-- Footer Mesh Pastel -->
+        <footer class="footer-mesh pt-14 pb-12 mt-8 border-t border-[#E6DCE8]/60">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div class="md:col-span-5">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#2D1E2F] leading-tight mb-5 max-w-sm">
+                  ${escapeHtml(s.footerTitle)}
+                </h2>
+                ${state.currentUser ? `
+                  <button type="button" data-action="go-dashboard" class="px-6 py-3 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2">
+                    <span>Masuk ke Ruang Kerja</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                ` : `
+                  <button type="button" data-action="open-login" class="px-6 py-3 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2">
+                    <span>Masuk Portal Anggota</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                `}
+              </div>
+
+              <div class="md:col-span-4">
+                <div class="flex items-center gap-2 mb-2">
+                  ${getBrandLogoSvg()}
+                  <span class="font-display font-bold text-lg text-[#2D1E2F]">${escapeHtml(s.brandName)}</span>
+                </div>
+                <p class="text-sm text-[#6B5E6D] leading-relaxed">
+                  Platform ringkas untuk mengelola katalog aplikasi pembelajaran interaktif dan administrasi kurikulum sekolah.
+                </p>
+              </div>
+
+              <div class="md:col-span-3 space-y-2 text-sm text-[#6B5E6D]">
+                <p class="font-bold text-[#2D1E2F] mb-2">Navigasi</p>
+                <a href="#hero" class="block hover:text-[#2D1E2F]">Beranda</a>
+                <a href="#aplikasi" class="block hover:text-[#2D1E2F]">Aplikasi Pembelajaran</a>
+                <a href="#administrasi" class="block hover:text-[#2D1E2F]">Administrasi Pembelajaran</a>
+                <p class="pt-2 text-xs text-[#9C8FA0]">Kontak: ${escapeHtml(s.contactEmail)}</p>
+              </div>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER DASHBOARD PORTAL (DESKTOP SIDEBAR & MOBILE FLOATING BOTTOM NAV)
+    // =========================================================================
+    function renderDashboardView() {
+      const user = state.currentUser;
+      if (!user) {
+        state.viewMode = "landing";
+        return renderLandingPage();
+      }
+      const isAdmin = user.role === "admin";
+      const s = state.portalSettings;
+
+      const navItems = [
+        { id: "overview", label: "Beranda", icon: "home" },
+        { id: "apps", label: "Aplikasi", icon: "layout-grid" },
+        { id: "admins", label: "Administrasi", icon: "folder-kanban" },
+        ...(isAdmin ? [
+          { id: "users", label: "Pengguna", icon: "users" },
+          { id: "settings", label: "Pengaturan", icon: "settings" }
+        ] : [])
+      ];
+
+      if (!navItems.some((n) => n.id === state.dashboardTab)) {
+        state.dashboardTab = "overview";
+      }
+
+      return `
+        <div class="min-h-screen bg-[#FDFBF9] flex flex-col md:flex-row">
+          <!-- Fixed Left Sidebar (DESKTOP/LAPTOP ONLY) -->
+          <aside class="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:left-0 md:w-64 glass-surface border-r border-[#E6DCE8] z-30 p-5 justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-7 px-2">
+                ${getBrandLogoSvg()}
+                <div class="min-w-0">
+                  <span class="font-display font-extrabold text-lg text-[#2D1E2F] block truncate">${escapeHtml(s.brandName)}</span>
+                  <span class="text-[11px] font-semibold text-violet-700 bg-[#EFE8FD] px-2 py-0.5 rounded-full inline-block">
+                    ${isAdmin ? "Panel Admin" : "Portal Anggota"}
+                  </span>
+                </div>
+              </div>
+
+              <nav class="space-y-1.5">
+                ${navItems.map((item) => {
+                  const active = state.dashboardTab === item.id;
+                  return `
+                    <button type="button" data-dash-tab="${item.id}"
+                      class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition ${active ? "bg-[#F7CE46] text-[#2D1E2F] shadow-sm" : "text-[#6B5E6D] hover:bg-[#FAF7F5] hover:text-[#2D1E2F]"}">
+                      <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+                      <span>${item.label}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </nav>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-[#E6DCE8]">
+              <div class="px-3 py-2.5 rounded-2xl bg-[#FAF7F5] border border-[#E6DCE8]/70">
+                <p class="text-xs font-bold text-[#2D1E2F] truncate">${escapeHtml(user.name)}</p>
+                <p class="text-[11px] text-[#6B5E6D] truncate">${escapeHtml(user.identifier)}</p>
+              </div>
+              <button type="button" data-action="go-landing" class="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#6B5E6D] hover:bg-[#FAF7F5] hover:text-[#2D1E2F] transition">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+                <span>Lihat Landing Page</span>
+              </button>
+              <button type="button" data-action="logout" class="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>Keluar</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Mobile Top Header (HP ONLY) -->
+          <header class="md:hidden sticky top-0 z-30 glass-surface border-b border-[#E6DCE8] px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              ${getBrandLogoSvg()}
+              <div>
+                <span class="font-display font-bold text-base text-[#2D1E2F] block leading-tight">${escapeHtml(s.brandName)}</span>
+                <span class="text-[10px] font-semibold text-[#6B5E6D]">${escapeHtml(user.name)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="go-landing" class="p-2 rounded-full border border-[#E6DCE8] bg-white text-[#2D1E2F]" title="Landing Page">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-action="logout" class="p-2 rounded-full border border-rose-200 bg-rose-50 text-rose-600" title="Keluar">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </header>
+
+          <!-- Main Content Workspace -->
+          <main class="flex-1 md:ml-64 p-4 sm:p-6 lg:p-8 pb-28 md:pb-10">
+            ${IS_PREVIEW ? `
+              <div class="mb-5 px-4 py-2.5 rounded-2xl bg-[#FEF4DA] border border-amber-200 text-xs text-[#2D1E2F] flex items-center justify-between gap-2">
+                <span class="font-medium"><strong>Mode Preview:</strong> Perubahan data hanya tersimpan sementara di memori.</span>
+              </div>
+            ` : ""}
+
+            ${renderDashboardTabContent(isAdmin)}
+          </main>
+
+          <!-- Floating Bottom Navigation Bar (HP / MOBILE ONLY) -->
+          <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass-surface border border-[#E6DCE8] rounded-full shadow-[0_12px_32px_rgba(45,30,47,0.14)] px-2 py-1.5 flex items-center justify-around">
+            ${navItems.map((item) => {
+              const active = state.dashboardTab === item.id;
+              return `
+                <button type="button" data-dash-tab="${item.id}"
+                  class="flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full transition ${active ? "bg-[#F7CE46] text-[#2D1E2F] font-bold" : "text-[#6B5E6D]"}">
+                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                  <span class="text-[10px] leading-none">${item.label}</span>
+                </button>
+              `;
+            }).join("")}
+          </nav>
+        </div>
+      `;
+    }
+
+    function renderDashboardTabContent(isAdmin) {
+      const tab = state.dashboardTab;
+
+      if (tab === "overview") {
+        const publicCount = state.apps.filter((a) => a.accessType !== "member").length + state.administrations.filter((a) => a.accessType !== "member").length;
+        const memberCount = state.apps.filter((a) => a.accessType === "member").length + state.administrations.filter((a) => a.accessType === "member").length;
+
+        return `
+          <div class="space-y-6">
+            <div class="hero-mesh rounded-3xl p-6 sm:p-8 border border-[#E6DCE8]/70 soft-card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-700 bg-white/80 px-3 py-1 rounded-full inline-block mb-3">
+                  ${isAdmin ? "Ruang Kendali Admin" : "Ruang Belajar Anggota"}
+                </span>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-[#2D1E2F] mb-1">Halo, ${escapeHtml(state.currentUser.name)}!</h1>
+                <p class="text-sm text-[#6B5E6D]">Kelola dan akses seluruh aplikasi pembelajaran maupun berkas administrasi dari satu tempat.</p>
+              </div>
+              <button type="button" data-action="go-landing" class="self-start sm:self-center px-5 py-2.5 rounded-full bg-white border border-[#E6DCE8] text-xs font-bold text-[#2D1E2F] hover:bg-[#FAF7F5] transition inline-flex items-center gap-2 shadow-sm">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Landing Page
+              </button>
+            </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-[#FCE7E2] rounded-3xl p-5 soft-card-shadow">
+                <p class="text-xs font-semibold text-[#6B5E6D] mb-1">Total Aplikasi</p>
+                <p class="font-display font-extrabold text-3xl text-[#2D1E2F]">${state.apps.length}</p>
+              </div>
+              <div class="bg-[#EFE8FD] rounded-3xl p-5 soft-card-shadow">
+                <p class="text-xs font-semibold text-[#6B5E6D] mb-1">Berkas Administrasi</p>
+                <p class="font-display font-extrabold text-3xl text-[#2D1E2F]">${state.administrations.length}</p>
+              </div>
+              <div class="bg-[#FEF4DA] rounded-3xl p-5 soft-card-shadow">
+                <p class="text-xs font-semibold text-[#6B5E6D] mb-1">Akses Khusus Anggota</p>
+                <p class="font-display font-extrabold text-3xl text-[#2D1E2F]">${memberCount}</p>
+              </div>
+              <div class="bg-white border border-[#E6DCE8] rounded-3xl p-5 soft-card-shadow">
+                <p class="text-xs font-semibold text-[#6B5E6D] mb-1">${isAdmin ? "Akun Peserta" : "Item Publik"}</p>
+                <p class="font-display font-extrabold text-3xl text-[#2D1E2F]">${isAdmin ? state.users.length : publicCount}</p>
+              </div>
+            </div>
+
+            <!-- Akses Cepat -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-white rounded-3xl p-6 border border-[#E6DCE8] soft-card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="font-display font-bold text-lg text-[#2D1E2F]">Aplikasi Terbaru</h2>
+                  <button type="button" data-dash-tab="apps" class="text-xs font-bold text-violet-700 hover:underline">Lihat Semua</button>
+                </div>
+                ${state.apps.length === 0 ? `<p class="text-sm text-[#6B5E6D]">Belum ada aplikasi.</p>` : `
+                  <div class="space-y-3">
+                    ${state.apps.slice(0, 3).map((app) => `
+                      <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F5] border border-[#E6DCE8]/60">
+                        <div class="min-w-0">
+                          <p class="font-semibold text-sm text-[#2D1E2F] truncate">${escapeHtml(app.title)}</p>
+                          <p class="text-xs text-[#6B5E6D]">${escapeHtml(app.category)}</p>
+                        </div>
+                        <button type="button" data-open-detail="app:${escapeHtml(app.id)}" class="px-3.5 py-1.5 rounded-full bg-[#F7CE46] text-xs font-bold text-[#2D1E2F] shrink-0">Buka</button>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 border border-[#E6DCE8] soft-card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="font-display font-bold text-lg text-[#2D1E2F]">Administrasi Terbaru</h2>
+                  <button type="button" data-dash-tab="admins" class="text-xs font-bold text-violet-700 hover:underline">Lihat Semua</button>
+                </div>
+                ${state.administrations.length === 0 ? `<p class="text-sm text-[#6B5E6D]">Belum ada dokumen administrasi.</p>` : `
+                  <div class="space-y-3">
+                    ${state.administrations.slice(0, 3).map((docItem) => `
+                      <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F5] border border-[#E6DCE8]/60">
+                        <div class="min-w-0">
+                          <p class="font-semibold text-sm text-[#2D1E2F] truncate">${escapeHtml(docItem.title)}</p>
+                          <p class="text-xs text-[#6B5E6D]">${escapeHtml(docItem.docType)} • ${escapeHtml(docItem.subject)}</p>
+                        </div>
+                        <button type="button" data-open-detail="admin:${escapeHtml(docItem.id)}" class="px-3.5 py-1.5 rounded-full bg-[#F7CE46] text-xs font-bold text-[#2D1E2F] shrink-0">Buka</button>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === "apps") {
+        const filtered = state.apps.filter((item) => {
+          const q = state.appSearch.toLowerCase();
+          return !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        });
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 class="font-display font-bold text-2xl text-[#2D1E2F]">Aplikasi Pembelajaran</h1>
+                <p class="text-sm text-[#6B5E6D]">Daftar aplikasi interaktif untuk publik dan anggota.</p>
+              </div>
+              ${isAdmin ? `
+                <button type="button" id="btn-add-app" class="px-5 py-2.5 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2 self-start">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Tambah Aplikasi
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="relative max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-[#9C8FA0] absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="dash-app-search" value="${escapeHtml(state.appSearch)}" placeholder="Cari aplikasi..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#E6DCE8] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="bg-white rounded-3xl border border-[#E6DCE8] p-10 text-center">
+                <p class="font-bold text-[#2D1E2F] mb-1">Belum ada data aplikasi</p>
+                <p class="text-sm text-[#6B5E6D]">${isAdmin ? "Klik tombol Tambah Aplikasi untuk membuat item baru." : "Belum ada aplikasi yang tersedia saat ini."}</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${filtered.map((app) => `
+                  <div class="bg-white rounded-3xl p-4 border border-[#E6DCE8] soft-card-shadow flex flex-col justify-between">
+                    <div>
+                      ${getAppCoverSvg(app.themeColor, app.title)}
+                      <div class="pt-4 px-1">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF7F5] border border-[#E6DCE8] text-[#6B5E6D]">${escapeHtml(app.category)}</span>
+                          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${app.accessType === "member" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}">
+                            ${app.accessType === "member" ? "Anggota" : "Publik"}
+                          </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-[#2D1E2F] mb-1">${escapeHtml(app.title)}</h3>
+                        <p class="text-xs text-[#6B5E6D] line-clamp-2 mb-4">${escapeHtml(app.description)}</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#FAF7F5]">
+                      <button type="button" data-open-detail="app:${escapeHtml(app.id)}" class="px-4 py-2 rounded-full bg-[#F7CE46] text-xs font-bold text-[#2D1E2F]">Buka Aplikasi</button>
+                      ${isAdmin ? `
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" data-edit-app="${escapeHtml(app.id)}" class="p-2 rounded-full border border-[#E6DCE8] hover:bg-[#FAF7F5] text-[#2D1E2F]" title="Edit">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button type="button" data-del-app="${escapeHtml(app.id)}" class="p-2 rounded-full border border-rose-200 hover:bg-rose-50 text-rose-600" title="Hapus">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      ` : ""}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      if (tab === "admins") {
+        const filtered = state.administrations.filter((item) => {
+          const q = state.adminSearch.toLowerCase();
+          return !q || item.title.toLowerCase().includes(q) || (item.subject || "").toLowerCase().includes(q) || item.docType.toLowerCase().includes(q);
+        });
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 class="font-display font-bold text-2xl text-[#2D1E2F]">Administrasi Pembelajaran</h1>
+                <p class="text-sm text-[#6B5E6D]">Kelola Modul Ajar, ATP, LKPD, Prota/Promes, dan perangkat asesmen.</p>
+              </div>
+              ${isAdmin ? `
+                <button type="button" id="btn-add-doc" class="px-5 py-2.5 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2 self-start">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Tambah Dokumen
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="relative max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-[#9C8FA0] absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="dash-admin-search" value="${escapeHtml(state.adminSearch)}" placeholder="Cari dokumen atau mapel..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#E6DCE8] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="bg-white rounded-3xl border border-[#E6DCE8] p-10 text-center">
+                <p class="font-bold text-[#2D1E2F] mb-1">Belum ada dokumen administrasi</p>
+                <p class="text-sm text-[#6B5E6D]">${isAdmin ? "Klik Tambah Dokumen untuk mengunggah tautan berkas baru." : "Belum ada berkas yang tersedia saat ini."}</p>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${filtered.map((docItem) => `
+                  <div class="bg-white rounded-3xl p-5 border border-[#E6DCE8] soft-card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EFE8FD] text-violet-800">${escapeHtml(docItem.docType)}</span>
+                        <span class="text-[11px] text-[#6B5E6D] bg-[#FAF7F5] px-2.5 py-0.5 rounded-full border border-[#E6DCE8]">${escapeHtml(docItem.subject)} • ${escapeHtml(docItem.gradeLevel)}</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${docItem.accessType === "member" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}">
+                          ${docItem.accessType === "member" ? "Anggota" : "Publik"}
+                        </span>
+                      </div>
+                      <h3 class="font-display font-bold text-base text-[#2D1E2F]">${escapeHtml(docItem.title)}</h3>
+                      <p class="text-xs text-[#6B5E6D] mt-1 line-clamp-2">${escapeHtml(docItem.description)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-open-detail="admin:${escapeHtml(docItem.id)}" class="px-4 py-2 rounded-full bg-[#F7CE46] text-xs font-bold text-[#2D1E2F]">Buka Berkas</button>
+                      ${isAdmin ? `
+                        <button type="button" data-edit-doc="${escapeHtml(docItem.id)}" class="p-2 rounded-full border border-[#E6DCE8] hover:bg-[#FAF7F5] text-[#2D1E2F]" title="Edit">
+                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button type="button" data-del-doc="${escapeHtml(docItem.id)}" class="p-2 rounded-full border border-rose-200 hover:bg-rose-50 text-rose-600" title="Hapus">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      ` : ""}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      if (tab === "users" && isAdmin) {
+        const filtered = state.users.filter((u) => {
+          const q = state.userSearch.toLowerCase();
+          return !q || u.fullName.toLowerCase().includes(q) || u.username.toLowerCase().includes(q) || (u.roleLabel || "").toLowerCase().includes(q);
+        });
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 class="font-display font-bold text-2xl text-[#2D1E2F]">Kelola Akun Pengguna</h1>
+                <p class="text-sm text-[#6B5E6D]">Akun guru/peserta untuk login Hybrid melalui validasi dokumen Firestore.</p>
+              </div>
+              <button type="button" id="btn-add-user" class="px-5 py-2.5 rounded-full btn-pill-primary text-sm font-bold inline-flex items-center gap-2 self-start">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Pengguna
+              </button>
+            </div>
+
+            <div class="relative max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-[#9C8FA0] absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="dash-user-search" value="${escapeHtml(state.userSearch)}" placeholder="Cari nama atau username..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#E6DCE8] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="bg-white rounded-3xl border border-[#E6DCE8] p-10 text-center">
+                <p class="font-bold text-[#2D1E2F] mb-1">Belum ada akun pengguna terdaftar</p>
+                <p class="text-sm text-[#6B5E6D]">Tambahkan akun guru atau siswa agar mereka dapat mengakses konten khusus anggota.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${filtered.map((u) => `
+                  <div class="bg-white rounded-3xl p-5 border border-[#E6DCE8] soft-card-shadow flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="font-display font-bold text-base text-[#2D1E2F] truncate">${escapeHtml(u.fullName)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${u.isActive !== false ? "bg-emerald-100 text-emerald-700" : "bg-gray-200 text-gray-600"}">
+                          ${u.isActive !== false ? "Aktif" : "Nonaktif"}
+                        </span>
+                      </div>
+                      <p class="text-xs text-[#6B5E6D]">${escapeHtml(u.roleLabel || "Peserta")}</p>
+                      <p class="text-xs text-[#9C8FA0] mt-1">
+                        Username: <strong class="text-[#2D1E2F]">${escapeHtml(u.username)}</strong> • Sandi: <code class="bg-[#FAF7F5] px-1.5 py-0.5 rounded">${escapeHtml(u.password)}</code>
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-copy-user="${escapeHtml(u.username + " / " + u.password)}" class="p-2 rounded-full border border-[#E6DCE8] hover:bg-[#FAF7F5] text-[#6B5E6D]" title="Salin Kredensial">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button type="button" data-edit-user="${escapeHtml(u.id)}" class="p-2 rounded-full border border-[#E6DCE8] hover:bg-[#FAF7F5] text-[#2D1E2F]" title="Edit">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button type="button" data-del-user="${escapeHtml(u.id)}" class="p-2 rounded-full border border-rose-200 hover:bg-rose-50 text-rose-600" title="Hapus">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      if (tab === "settings" && isAdmin) {
+        const s = state.portalSettings;
+        return `
+          <div class="max-w-2xl space-y-6">
+            <div>
+              <h1 class="font-display font-bold text-2xl text-[#2D1E2F]">Pengaturan Landing Page</h1>
+              <p class="text-sm text-[#6B5E6D]">Sesuaikan identitas portal, judul utama Hero, dan informasi kontak footer.</p>
+            </div>
+
+            <form id="portal-settings-form" class="bg-white rounded-3xl p-6 sm:p-7 border border-[#E6DCE8] soft-card-shadow space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Nama Portal / Sekolah</label>
+                <input type="text" id="set-brand" required value="${escapeHtml(s.brandName)}"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Judul Utama (Hero Title)</label>
+                <input type="text" id="set-hero-title" required value="${escapeHtml(s.heroTitle)}"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Subjudul (Hero Subtitle)</label>
+                <textarea id="set-hero-sub" rows="3" required
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]">${escapeHtml(s.heroSubtitle)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Judul Ajakan Footer</label>
+                <input type="text" id="set-footer-title" required value="${escapeHtml(s.footerTitle)}"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#2D1E2F] mb-1">Email Kontak</label>
+                <input type="email" id="set-email" required value="${escapeHtml(s.contactEmail)}"
+                  class="w-full px-4 py-2.5 rounded-2xl border border-[#E6DCE8] bg-[#FDFBF9] text-sm focus:outline-none focus:ring-2 focus:ring-[#F7CE46]" />
+              </div>
+              <div class="pt-2 flex justify-end">
+                <button type="submit" class="px-7 py-3 rounded-full btn-pill-primary text-sm font-bold">Simpan Pengaturan</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    // =========================================================================
+    // RENDER & EVENT BINDING
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("luma-app-root");
+      if (!root) return;
+
+      // Simpan posisi fokus input pencarian agar tidak hilang saat mengetik
+      const activeId = document.activeElement?.id;
+      const selectionStart = document.activeElement?.selectionStart;
+
+      root.innerHTML = state.viewMode === "dashboard" ? renderDashboardView() : renderLandingPage();
+
+      bindEvents();
+      if (window.lucide) window.lucide.createIcons();
+
+      // Pulihkan fokus input pencarian jika sebelumnya aktif
+      if (activeId && ["landing-app-search", "landing-admin-search", "dash-app-search", "dash-admin-search", "dash-user-search"].includes(activeId)) {
+        const el = document.getElementById(activeId);
+        if (el) {
+          el.focus();
+          if (typeof selectionStart === "number") {
+            el.setSelectionRange(selectionStart, selectionStart);
+          }
+        }
+      }
+    }
+
+    function bindEvents() {
+      // Tombol aksi umum
+      document.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.onclick = () => {
+          const act = btn.getAttribute("data-action");
+          if (act === "open-login") openLoginModal("user");
+          else if (act === "go-dashboard") { state.viewMode = "dashboard"; render(); }
+          else if (act === "go-landing") { state.viewMode = "landing"; render(); }
+          else if (act === "logout") handleLogout();
+          else if (act === "toggle-mobile-nav") { state.mobileLandingMenuOpen = !state.mobileLandingMenuOpen; render(); }
+          else if (act === "close-mobile-nav") { state.mobileLandingMenuOpen = false; render(); }
+        };
+      });
+
+      // Navigasi Tab Dashboard
+      document.querySelectorAll("[data-dash-tab]").forEach((btn) => {
+        btn.onclick = () => {
+          state.dashboardTab = btn.getAttribute("data-dash-tab");
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+
+      // Filter Landing Page
+      document.querySelectorAll("[data-app-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          state.appCategoryFilter = btn.getAttribute("data-app-filter");
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-admin-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          state.adminTypeFilter = btn.getAttribute("data-admin-filter");
+          render();
+        };
+      });
+
+      // Input Pencarian
+      const landingAppSearch = document.getElementById("landing-app-search");
+      if (landingAppSearch) {
+        landingAppSearch.oninput = (e) => { state.appSearch = e.target.value; render(); };
+      }
+      const landingAdminSearch = document.getElementById("landing-admin-search");
+      if (landingAdminSearch) {
+        landingAdminSearch.oninput = (e) => { state.adminSearch = e.target.value; render(); };
+      }
+      const dashAppSearch = document.getElementById("dash-app-search");
+      if (dashAppSearch) {
+        dashAppSearch.oninput = (e) => { state.appSearch = e.target.value; render(); };
+      }
+      const dashAdminSearch = document.getElementById("dash-admin-search");
+      if (dashAdminSearch) {
+        dashAdminSearch.oninput = (e) => { state.adminSearch = e.target.value; render(); };
+      }
+      const dashUserSearch = document.getElementById("dash-user-search");
+      if (dashUserSearch) {
+        dashUserSearch.oninput = (e) => { state.userSearch = e.target.value; render(); };
+      }
+
+      // Buka Detail Aplikasi / Administrasi
+      document.querySelectorAll("[data-open-detail]").forEach((btn) => {
+        btn.onclick = () => {
+          const [kind, id] = btn.getAttribute("data-open-detail").split(":");
+          openItemDetail(kind, id);
+        };
+      });
+
+      // CRUD Aplikasi
+      const btnAddApp = document.getElementById("btn-add-app");
+      if (btnAddApp) btnAddApp.onclick = () => openAppFormModal(null);
+      document.querySelectorAll("[data-edit-app]").forEach((btn) => {
+        btn.onclick = () => openAppFormModal(btn.getAttribute("data-edit-app"));
+      });
+      document.querySelectorAll("[data-del-app]").forEach((btn) => {
+        btn.onclick = () => deleteApp(btn.getAttribute("data-del-app"));
+      });
+
+      // CRUD Administrasi
+      const btnAddDoc = document.getElementById("btn-add-doc");
+      if (btnAddDoc) btnAddDoc.onclick = () => openAdminDocFormModal(null);
+      document.querySelectorAll("[data-edit-doc]").forEach((btn) => {
+        btn.onclick = () => openAdminDocFormModal(btn.getAttribute("data-edit-doc"));
+      });
+      document.querySelectorAll("[data-del-doc]").forEach((btn) => {
+        btn.onclick = () => deleteAdminDoc(btn.getAttribute("data-del-doc"));
+      });
+
+      // CRUD Pengguna
+      const btnAddUser = document.getElementById("btn-add-user");
+      if (btnAddUser) btnAddUser.onclick = () => openUserFormModal(null);
+      document.querySelectorAll("[data-edit-user]").forEach((btn) => {
+        btn.onclick = () => openUserFormModal(btn.getAttribute("data-edit-user"));
+      });
+      document.querySelectorAll("[data-del-user]").forEach((btn) => {
+        btn.onclick = () => deleteUserAccount(btn.getAttribute("data-del-user"));
+      });
+      document.querySelectorAll("[data-copy-user]").forEach((btn) => {
+        btn.onclick = () => copyTextSafe(btn.getAttribute("data-copy-user"), "Username & sandi disalin.");
+      });
+
+      // Pengaturan Portal
+      const settingsForm = document.getElementById("portal-settings-form");
+      if (settingsForm) {
+        settingsForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const payload = {
+            brandName: document.getElementById("set-brand").value.trim(),
+            heroTitle: document.getElementById("set-hero-title").value.trim(),
+            heroSubtitle: document.getElementById("set-hero-sub").value.trim(),
+            footerTitle: document.getElementById("set-footer-title").value.trim(),
+            contactEmail: document.getElementById("set-email").value.trim()
+          };
+
+          try {
+            if (IS_PREVIEW) {
+              state.portalSettings = { ...payload };
+              showToast("Pengaturan portal disimpan (Mode Preview).", "success");
+              render();
+            } else {
+              await setDoc(doc(db, "portal_settings", "main_config"), { ...payload, updatedAt: serverTimestamp() }, { merge: true });
+              showToast("Pengaturan portal berhasil diperbarui di Firestore.", "success");
+            }
+          } catch (err) {
+            showToast("Gagal menyimpan pengaturan: " + err.message, "error");
+          }
+        };
+      }
+    }
+
+    // Jalankan Aplikasi saat DOM Siap
+    window.addEventListener("DOMContentLoaded", () => {
+      registerDynamicServiceWorker();
+      render();
+      if (!IS_PREVIEW) {
+        initFirebaseProduction();
+      }
+    });
+  </script>
+
+  <!--
+  =============================================================================
+  KONFIGURASI KEAMANAN FIRESTORE (FIRESTORE SECURITY RULES)
+  Salin aturan berikut ke Firebase Console -> Firestore Database -> Rules:
+  =============================================================================
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      // Pengaturan Landing Page: Publik dapat membaca, hanya Admin (Firebase Auth) yang dapat mengubah
+      match /portal_settings/{docId} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+
+      // Katalog Aplikasi Pembelajaran: Dapat dibaca portal, hanya Admin yang dapat menambah/edit/hapus
+      match /apps/{appId} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+
+      // Bank Administrasi Pembelajaran: Dapat dibaca portal, hanya Admin yang dapat menambah/edit/hapus
+      match /administrations/{docId} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+
+      // Akun Peserta (Hybrid Login): Read diizinkan untuk validasi login username/password,
+      // sedangkan seluruh penambahan, edit, dan penghapusan akun dikunci khusus Admin (Auth)
+      match /users/{userId} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+    }
+  }
+  =============================================================================
+  -->
+</body>
+</html>
